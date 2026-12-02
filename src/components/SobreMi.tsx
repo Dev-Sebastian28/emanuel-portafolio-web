@@ -23,7 +23,6 @@ export function SobreMi({ sitio }: { sitio: SitioVista }) {
       </div>
 
       <div data-aparecer className="self-center md:col-span-6 md:col-start-7">
-        <p className="etiqueta">Sobre mí</p>
         {sitio.tituloSobreMi && (
           <h2 className="font-display mt-4 text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.95]">
             {sitio.tituloSobreMi}
