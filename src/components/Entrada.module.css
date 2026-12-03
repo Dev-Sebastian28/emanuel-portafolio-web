@@ -1,0 +1,20 @@
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--color-fondo,#fff);--gutter:clamp(20px,3vw,40px)}
+.nombre{margin:0;font-family:var(--font-display,Georgia,serif);font-size:clamp(4.5rem,14vw,15rem);line-height:.86;letter-spacing:-.025em;color:var(--color-tinta,#111)}
+.palabra{position:absolute;display:block;overflow:hidden;padding-bottom:.06em;max-width:calc(100% - 2 * var(--gutter))}.palabra>span{display:block}
+.primera{top:calc(64px + 2vh);left:var(--gutter)}.segunda{font-style:italic;bottom:4vh;right:var(--gutter)}
+.rol{position:absolute;left:var(--gutter);bottom:calc(4vh + .4rem);margin:0;font-size:.95rem;line-height:1.35;color:var(--color-gris,#6b6b6b)}.rol strong{display:block;color:var(--color-tinta,#111);font-weight:500}
+.marco{position:absolute;left:50%;top:50%;translate:0 0;transform:translate(-50%,-50%);z-index:2;width:min(36vw,64vh);aspect-ratio:16/9;background:#151515;overflow:hidden;container-type:inline-size}
+.marco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sombra{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,#0006,transparent 22%,transparent 78%,#0005)}
+.hud{position:absolute;inset:0;pointer-events:none;color:#fff;font:500 clamp(9px,2.1cqw,15px)/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;--in:clamp(10px,3.4cqw,30px);--hdr:0px}
+.hud>*{position:absolute;text-shadow:0 1px 6px #0008}
+.rec{top:calc(var(--in) + var(--hdr));left:var(--in);display:flex;align-items:center;gap:.55em}.rec i{width:.75em;height:.75em;border-radius:50%;background:#e0322b;box-shadow:0 0 8px #e0322bb3;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tc{top:calc(var(--in) + var(--hdr));right:var(--in);font-variant-numeric:tabular-nums}
+.formato{bottom:var(--in);left:var(--in);opacity:.85}
+.bateria{bottom:var(--in);right:var(--in);display:flex;align-items:center;gap:2px}.bateria b{display:flex;width:1.9em;height:.95em;border:1.5px solid white;border-radius:2px;padding:1.5px;gap:1.5px}.bateria b i{flex:1;background:white}.bateria b i:last-child{opacity:.25}.bateria::after{content:'';width:2px;height:.4em;background:white}
+.esquina{--s:clamp(12px,4.2cqw,38px);width:var(--s);height:var(--s);border:0 solid white;opacity:.95}.tl{top:calc(var(--in)*2.4 + var(--hdr));left:var(--in);border-top-width:2px;border-left-width:2px}.tr{top:calc(var(--in)*2.4 + var(--hdr));right:var(--in);border-top-width:2px;border-right-width:2px}.bl{bottom:calc(var(--in)*2.4);left:var(--in);border-bottom-width:2px;border-left-width:2px}.br{bottom:calc(var(--in)*2.4);right:var(--in);border-bottom-width:2px;border-right-width:2px}
+.hint{position:absolute;z-index:3;left:50%;translate:-50% 0;top:calc(50% + var(--alto-visor, 30vh)/2 + 18px);font-size:.82rem;color:var(--color-gris,#666);white-space:nowrap}.hint i{display:inline-block;font-style:normal;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(4px)}}
+.enfoque{position:absolute;z-index:4;left:0;top:0;width:68px;height:50px;margin:-25px 0 0 -34px;pointer-events:none;opacity:0;color:#111;--l:11px;--t:1.5px;background:linear-gradient(currentColor,currentColor) left top/var(--l) var(--t),linear-gradient(currentColor,currentColor) left top/var(--t) var(--l),linear-gradient(currentColor,currentColor) right top/var(--l) var(--t),linear-gradient(currentColor,currentColor) right top/var(--t) var(--l),linear-gradient(currentColor,currentColor) left bottom/var(--l) var(--t),linear-gradient(currentColor,currentColor) left bottom/var(--t) var(--l),linear-gradient(currentColor,currentColor) right bottom/var(--l) var(--t),linear-gradient(currentColor,currentColor) right bottom/var(--t) var(--l);background-repeat:no-repeat}
+@media(orientation:portrait){.nombre{font-size:22vw}.marco{width:min(56vw,25.9vh);aspect-ratio:9/16}.rol{bottom:auto;top:calc(64px + 2vh + 22vw*.92 + 12px)}.hint{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.segunda{bottom:calc(4vh + 22px)}}
+@media(prefers-reduced-motion:reduce){.rec i,.hint i{animation:none}.enfoque{display:none}}
