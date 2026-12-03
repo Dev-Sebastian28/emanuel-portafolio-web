@@ -8,8 +8,8 @@ services:
     plan: free
     # Virginia, la misma región de la base de datos en Neon.
     region: virginia
-    branch: feat/proyecto-nextjs
-    buildCommand: npm ci --include=dev && npm run build
+    branch: main
+    buildCommand: npm ci --include=dev && npm run generate:importmap && npm run build
     # Antes de encender, pone la base de Neon al día con los cambios de src/migrations.
     startCommand: npm run migrate && npm start
     envVars:
