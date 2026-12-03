@@ -16,8 +16,8 @@ import { Sitio } from './globals/Sitio'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-// Con las variables de R2 llenas, los archivos van a Cloudflare R2 (subida directa desde el
-// navegador). Sin ellas, se guardan en la carpeta /media del computador.
+// Con las variables de R2 llenas, el servidor sube los archivos a Cloudflare R2.
+// Sin ellas, se guardan en la carpeta /media del computador.
 const usarR2 = Boolean(process.env.S3_BUCKET)
 
 export default buildConfig({
@@ -107,16 +107,22 @@ export default buildConfig({
               ? {
                   disablePayloadAccessControl: true,
                   generateFileURL: ({ filename, prefix }) =>
-                    [process.env.S3_URL_PUBLICA, prefix, filename].filter(Boolean).join('/'),
+                    [
+                      process.env.S3_URL_PUBLICA?.trim().replace(/\/+$/, ''),
+                      prefix,
+                      filename,
+                    ].filter(Boolean).join('/'),
                 }
               : true,
           },
           bucket: process.env.S3_BUCKET || '',
-          clientUploads: true,
+          clientUploads: false,
           config: {
-            endpoint: process.env.S3_ENDPOINT,
+            endpoint: process.env.S3_ENDPOINT?.trim().replace(/\/+$/, ''),
             region: 'auto',
             forcePathStyle: true,
+            requestChecksumCalculation: 'WHEN_REQUIRED',
+            responseChecksumValidation: 'WHEN_REQUIRED',
             credentials: {
               accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
               secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
