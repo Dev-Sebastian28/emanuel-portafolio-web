@@ -119,7 +119,7 @@ export default buildConfig({
             forcePathStyle: true,
             credentials: {
               accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
-              secretAccessKey: proces.env.S3_SECRET_ACCESS_KEY || '',
+              secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
             },
           },
         }),
