@@ -112,7 +112,7 @@ export default buildConfig({
               : true,
           },
           bucket: process.env.S3_BUCKET || '',
-          clientUploads: false,
+          clientUploads: true,
           config: {
             endpoint: process.env.S3_ENDPOINT,
             region: 'auto',
